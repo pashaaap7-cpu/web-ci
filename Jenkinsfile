@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    environment {
+        OWNER = 'Panchuk'
+    }
     triggers {
         pollSCM('H/2 * * * *')
     }
