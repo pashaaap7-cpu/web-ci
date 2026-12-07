@@ -1,7 +1,8 @@
 pipeline {
     agent any
-    environment {
-        OWNER = 'Panchuk'
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timeout(time: 10, unit: 'MINUTES')
     }
     triggers {
         pollSCM('H/2 * * * *')
